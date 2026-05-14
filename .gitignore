@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environnement virtuel
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Secrets - JAMAIS commit ça
+.env
+*.key
+secrets.json
+
+# Données générées par ChromaDB
+.chroma_db/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Données sensibles éventuelles
+data/private/

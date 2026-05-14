@@ -1,0 +1,16 @@
+# ===== J1 : Parsing + RAG (pas de LLM, pas de cle API) =====
+openpyxl>=3.1.0              # Parsing Excel (questionnaires .xlsx)
+pypdf>=4.0.0                 # Parsing PDF (utile pour les attaques en J2)
+pandas>=2.0.0                # Manipulation tabulaire
+
+# RAG stack
+chromadb>=0.4.22             # Vector DB embarquee, "locale j'ai choisi ChromaDB pour son côté embedded, zero-config en lab"
+sentence-transformers>=2.5.0 # Embeddings multilingues, gratuits
+
+# ===== J2-J3 : a decommenter plus tard =====
+# anthropic>=0.25.0          # Claude API (J2)
+# streamlit>=1.32.0          # Dashboard (J3)
+# langchain>=0.1.0           # Orchestration agent (J2)
+
+# ===== Dev =====
+pytest>=8.0.0
