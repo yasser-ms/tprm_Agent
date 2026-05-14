@@ -200,14 +200,6 @@ Ce projet est un **lab pédagogique** développé en préparation d'un entretien
 
 ---
 
-## 🤖 AI Usage Disclosure
-
-Ce projet a été développé avec assistance IA (Claude) en mode pair-programming. Voir [AI_USAGE.md](./AI_USAGE.md) pour le détail du split humain/IA.
-
-**Principe** : chaque ligne de code committée a été lue, comprise et défendable par l'auteur. L'IA a servi de pair-programmer pour accélérer le scaffolding et la documentation, pas pour produire du code non maîtrisé.
-
----
-
 ## 📚 Sources
 
 Détail complet dans [docs/SOURCES.md](./docs/SOURCES.md).
