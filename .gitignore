@@ -29,3 +29,6 @@ Thumbs.db
 
 # Données sensibles éventuelles
 data/private/
+
+# Documents de reference externes (telechargeables via scripts/download_sources.sh)
+docs/references/
