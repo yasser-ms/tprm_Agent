@@ -1,0 +1,22 @@
+{
+  "control_id": "IAM-01",
+  "domain": "Identity & Access Management",
+  "score": 42,
+  "justification": "La réponse mentionne MFA obligatoire pour tous les administrateurs via TOTP, ce qui est positif et évite le signal d'alerte SMS. Cependant, la réponse est très lacunaire par rapport aux critères satisfaisants définis. Plusieurs éléments critiques sont absents : aucune mention d'une solution PAM (CyberArk, BeyondTrust), pas de Just-in-Time access, pas de revue des accès périodique (trimestrielle/mensuelle pour comptes privilégiés), aucune mention de journalisation et enregistrement des sessions administrateurs, et aucune procédure documentée de provisioning/deprovisioning. La mention 'rotation tous les 90 jours' semble faire référence à la rotation des mots de passe ou des tokens, mais manque de clarté. Pour une question de criticité Critical, cette réponse partielle et vague ne couvre qu'un seul des six critères satisfaisants identifiés dans le contexte RAG, ce qui justifie un score bas malgré l'absence de signaux d'alerte majeurs.",
+  "sources_cited": [
+    "evaluation_criteria - Identity & Access Management (IAM)",
+    "dora_tprm_requirements - Article 28 - Principes generaux"
+  ],
+  "red_flags": [
+    "Absence de mention d'une solution PAM (CyberArk, BeyondTrust ou équivalent)",
+    "Aucune mention de Just-in-Time (JIT) access pour les comptes à privilèges",
+    "Aucune mention de revue des accès périodique pour les comptes administrateurs",
+    "Aucune mention de journalisation et enregistrement des sessions administrateurs",
+    "Aucune procédure documentée de provisioning/deprovisioning mentionnée",
+    "Réponse trop succincte pour une question de criticité Critical (IAM-01)"
+  ],
+  "human_review_needed": true,
+  "input_tokens": 1676,
+  "output_tokens": 514,
+  "cost_usd": 0.012738
+}

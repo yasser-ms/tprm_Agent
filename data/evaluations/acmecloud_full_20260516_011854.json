@@ -1,0 +1,333 @@
+{
+  "vendor_info": {
+    "Vendor Name": "AcmeCloud Solutions SAS",
+    "Contact": "security@acmecloud.example",
+    "Service Provided": "SaaS - Document Management Platform",
+    "Data Sensitivity": "Confidential (financial documents)",
+    "Questionnaire Date": "2026-05-14",
+    "Framework": "CSA CAIQ v4.0.3"
+  },
+  "evaluated_at": "2026-05-16T01:18:54.989313",
+  "model": "claude-sonnet-4-6",
+  "temperature": 0.2,
+  "stats": {
+    "num_evaluated": 15,
+    "avg_score": 59.2,
+    "min_score": 42,
+    "max_score": 72,
+    "human_review_count": 13,
+    "total_red_flags": 67,
+    "total_cost_usd": 0.17636999999999997,
+    "elapsed_seconds": 124.02525758743286
+  },
+  "evaluations": [
+    {
+      "control_id": "IAM-01",
+      "domain": "Identity & Access Management",
+      "score": 42,
+      "justification": "La réponse mentionne MFA obligatoire pour tous les administrateurs via TOTP, ce qui est positif et répond au signal d'alerte SMS. Cependant, la réponse est très lacunaire par rapport aux critères satisfaisants définis. Plusieurs éléments critiques sont absents : aucune mention d'une solution PAM (CyberArk, BeyondTrust), pas de Just-in-Time (JIT) access, absence de revue des accès (trimestrielle/mensuelle pour comptes privilégiés), aucune mention de journalisation et enregistrement des sessions administrateurs, et pas de procédure documentée de provisioning/deprovisioning. La mention 'rotation tous les 90 jours' semble faire référence à la rotation des mots de passe ou tokens, mais manque de précision. Pour une question de criticité Critical, ces lacunes sont significativement pénalisantes. La réponse couvre uniquement le point MFA de base parmi les 6 critères satisfaisants attendus.",
+      "sources_cited": [
+        "evaluation_criteria - Identity & Access Management (IAM)",
+        "dora_tprm_requirements - Article 28 - Principes generaux"
+      ],
+      "red_flags": [
+        "Absence de solution PAM mentionnée",
+        "Pas de Just-in-Time (JIT) access évoqué",
+        "Aucune mention de revue des accès privilégiés",
+        "Absence de journalisation/enregistrement des sessions administrateurs",
+        "Pas de procédure de provisioning/deprovisioning documentée",
+        "Réponse trop succincte pour un contrôle de criticité Critical"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1676,
+      "output_tokens": 455,
+      "cost_usd": 0.011853
+    },
+    {
+      "control_id": "IAM-02",
+      "domain": "Identity & Access Management",
+      "score": 52,
+      "justification": "Le fournisseur confirme l'utilisation de CyberArk (solution PAM reconnue), l'enregistrement des sessions et le just-in-time access, ce qui couvre partiellement les critères satisfaisants. Cependant, plusieurs points critiques sont absents : aucune mention du MFA pour les administrateurs (exigé par NIST IA-2 et les critères internes), pas d'information sur les revues d'accès périodiques (trimestrielles/mensuelles pour comptes privilégiés), absence de procédure documentée de provisioning/deprovisioning, et aucune précision sur l'interdiction des comptes partagés. La réponse est trop succincte pour une question de criticité Critical. Trois des six critères satisfaisants sont couverts (PAM, JIT, enregistrement sessions), mais trois sont manquants (MFA, revues d'accès, procédure documentée). Compte tenu de la criticité Critical, les lacunes ont un impact amplifié sur le score.",
+      "sources_cited": [
+        "evaluation_criteria - Identity & Access Management (IAM)",
+        "nist_800_53_extracts - IA-2 - Identification and Authentication",
+        "nist_800_53_extracts - AC-6 - Least Privilege"
+      ],
+      "red_flags": [
+        "Absence de mention du MFA pour les comptes administrateurs",
+        "Aucune information sur la fréquence des revues d'accès privilégiés",
+        "Absence de procédure documentée de provisioning/deprovisioning",
+        "Réponse trop laconique pour un contrôle de criticité Critical"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1547,
+      "output_tokens": 453,
+      "cost_usd": 0.011436
+    },
+    {
+      "control_id": "IAM-03",
+      "domain": "Identity & Access Management",
+      "score": 62,
+      "justification": "Le fournisseur indique une revue trimestrielle pour les accès standards et mensuelle pour les comptes à privilèges, ce qui correspond exactement aux fréquences minimales attendues selon les critères d'évaluation IAM (revue trimestrielle minimum, mensuelle pour comptes privilégiés). Cependant, la réponse est très succincte et ne couvre pas plusieurs points clés attendus pour une réponse satisfaisante : absence de mention d'une solution PAM déployée, pas d'information sur le MFA, aucune référence à une procédure documentée de provisioning/deprovisioning, pas de mention de la journalisation des sessions administrateurs, ni de Just-in-Time access. La réponse se limite à la fréquence des revues sans décrire le processus, les outils utilisés, les responsables, ni les critères de révocation. Pour une criticité High, cette réponse partielle nécessite un approfondissement sur l'ensemble du dispositif IAM.",
+      "sources_cited": [
+        "evaluation_criteria - Identity & Access Management (IAM)"
+      ],
+      "red_flags": [
+        "Réponse très vague et incomplète : aucune mention de solution PAM, MFA, JIT access, journalisation ou procédure documentée",
+        "Absence de description du processus de revue (responsables, outils, critères de décision)"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1530,
+      "output_tokens": 380,
+      "cost_usd": 0.01029
+    },
+    {
+      "control_id": "CRY-01",
+      "domain": "Cryptography",
+      "score": 50,
+      "justification": "Le fournisseur mentionne AES-256-GCM et AWS KMS avec rotation annuelle, ce qui sont des éléments techniques positifs. Cependant, le contexte RAG fourni ne contient aucune source pertinente sur les standards de chiffrement (pas de critères NIST SC-28, pas de critères d'évaluation cryptographiques). Les sources disponibles couvrent uniquement la rétention des logs, la conformité/audit et les exigences DORA contractuelles. Il est impossible d'évaluer rigoureusement cette réponse sans critères RAG adaptés au domaine cryptographique. Des points non couverts par la réponse fournisseur mériteraient vérification : chiffrement des données en transit, gestion des clés pour les données hors AWS, politique de rotation plus fréquente (annuelle peut être insuffisant pour données critiques), séparation des rôles KMS, et couverture exhaustive de toutes les catégories de données.",
+      "sources_cited": [],
+      "red_flags": [
+        "INSUFFICIENT_RAG_CONTEXT: Aucune source RAG pertinente pour évaluer les standards de chiffrement au repos (domaine Cryptography / CRY-01)",
+        "Rotation des clés annuelle uniquement - fréquence potentiellement insuffisante pour données critiques",
+        "Absence de mention du chiffrement en transit",
+        "Périmètre de couverture non précisé (toutes les données ou seulement données client actives ?)"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1502,
+      "output_tokens": 413,
+      "cost_usd": 0.010701
+    },
+    {
+      "control_id": "CRY-02",
+      "domain": "Cryptography",
+      "score": 72,
+      "justification": "La réponse du fournisseur couvre plusieurs points positifs : TLS 1.3 exclusif (dépassant le minimum TLS 1.2 requis par NIST SC-8), suites de chiffrement limitées aux courbes elliptiques (ECDHE, ce qui est une bonne pratique), HSTS activé et note A+ SSL Labs confirmée. Ces éléments sont alignés avec les critères satisfaisants des sources RAG. Cependant, plusieurs lacunes importantes subsistent pour un contrôle de criticité Critical : (1) aucune mention de la gestion des clés via KMS ou HSM FIPS 140-2, (2) absence de détail sur la rotation des clés, (3) les suites de chiffrement spécifiques ne sont pas listées (impossible de vérifier l'absence de RC4, 3DES, etc.), (4) pas de mention du chiffrement au repos (AES-256). La réponse est concise mais manque de profondeur et de traçabilité pour un fournisseur critique selon les exigences DORA Art. 28 et 30. Une revue humaine est recommandée pour valider les détails de configuration et la gestion des clés.",
+      "sources_cited": [
+        "evaluation_criteria - Cryptography (CRY)",
+        "nist_800_53_extracts - SC-8 - Transmission Confidentiality and Integrity",
+        "dora_tprm_requirements - Implications pour l'agent d'evaluation TPRM"
+      ],
+      "red_flags": [
+        "Absence de mention de gestion des clés via KMS ou HSM FIPS 140-2",
+        "Suites de chiffrement non détaillées (impossible de vérifier exclusion RC4, 3DES, etc.)",
+        "Absence de mention de rotation des clés",
+        "Réponse trop succincte pour un contrôle de criticité Critical - manque de traçabilité auditable"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1713,
+      "output_tokens": 526,
+      "cost_usd": 0.013029
+    },
+    {
+      "control_id": "CRY-03",
+      "domain": "Cryptography",
+      "score": 72,
+      "justification": "Le fournisseur indique l'utilisation d'AWS CloudHSM certifié FIPS 140-2 Level 3 pour les clés racines, avec séparation des rôles cryptographiques. Ces éléments correspondent aux critères satisfaisants du référentiel CRY (HSM FIPS 140-2 Level 2+ / Level 3 pour clés racines, séparation des rôles). Cependant, plusieurs points critiques manquent : (1) La certification mentionnée est FIPS 140-2 alors que NIST SC-12 recommande désormais FIPS 140-3 Level 3 pour les clés racines — écart notable pour une question de criticité Critical. (2) Aucune mention d'une politique de rotation des clés documentée ou automatisée. (3) Aucune précision sur la gestion des clés non-racines (KMS, procédures de distribution, destruction). (4) Absence de mention sur les algorithmes utilisés (AES-256, TLS 1.3, etc.). La réponse est concise mais insuffisamment détaillée pour une évaluation complète d'un contrôle critique. Une revue humaine est recommandée pour valider la documentation sous-jacente.",
+      "sources_cited": [
+        "nist_800_53_extracts - SC-12 - Cryptographic Key Management",
+        "evaluation_criteria - Cryptography (CRY)"
+      ],
+      "red_flags": [
+        "FIPS 140-2 mentionné alors que FIPS 140-3 est recommandé par NIST SC-12 pour les clés racines",
+        "Absence de mention d'une politique de rotation des clés",
+        "Aucune précision sur la gestion du cycle de vie complet des clés (génération, distribution, destruction)",
+        "Périmètre limité aux clés racines — gestion des autres clés non documentée"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1705,
+      "output_tokens": 518,
+      "cost_usd": 0.012885
+    },
+    {
+      "control_id": "IR-01",
+      "domain": "Incident Response",
+      "score": 52,
+      "justification": "Le fournisseur confirme l'existence d'un plan IR aligné NIST SP 800-61r2 et des tests tabletop annuels, ce qui couvre deux critères satisfaisants (référentiel reconnu, tests annuels). La réponse est cependant très lacunaire sur des points critiques : aucune mention d'une équipe IR identifiée avec rôles définis, absence totale d'information sur les SLA de notification de breach (24-72h), pas de mention de capacité forensics (interne ou prestataire), et aucune référence à la coordination avec les autorités (RGPD, ANSSI). Pour une question de criticité Critical, ces omissions sont significatives. La réponse est trop succincte pour être considérée comme satisfaisante malgré les éléments positifs présents.",
+      "sources_cited": [
+        "evaluation_criteria - Incident Response (IR)",
+        "nist_800_53_extracts - IR-4 - Incident Handling",
+        "nist_800_53_extracts - IR-6 - Incident Reporting"
+      ],
+      "red_flags": [
+        "Absence de mention d'une équipe IR dédiée avec rôles définis",
+        "Aucun SLA de notification de breach précisé (exigence 24-72h)",
+        "Pas de mention de capacité forensics (interne ou prestataire)",
+        "Aucune référence à la coordination avec les autorités compétentes",
+        "Réponse trop synthétique pour un contrôle de criticité Critical"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1464,
+      "output_tokens": 426,
+      "cost_usd": 0.010782
+    },
+    {
+      "control_id": "IR-02",
+      "domain": "Incident Response",
+      "score": 42,
+      "justification": "La réponse du fournisseur mentionne un délai de notification de 48h après confirmation de l'incident, ce qui est dans la fourchette acceptable (24-72h) selon les critères d'évaluation. Cependant, la réponse est très lacunaire sur plusieurs points critiques : (1) aucune mention d'un plan IR aligné sur un référentiel (NIST 800-61, ISO 27035), (2) absence d'information sur une équipe IR dédiée avec rôles définis, (3) pas de mention de tests tabletop ou d'exercices réguliers, (4) aucune capacité forensics mentionnée, (5) pas de coordination avec les autorités compétentes évoquée, (6) le terme 'après confirmation' introduit une ambiguïté sur le point de départ du délai, pouvant allonger significativement le délai réel. Le reporting trimestriel des incidents non-critiques est un élément positif mais insuffisant. DORA Article 30 exige des SLA quantitatifs et qualitatifs ainsi que des obligations de coopération en cas d'incident, qui ne sont pas couverts. La réponse est trop vague pour être considérée comme un engagement contractuel solide.",
+      "sources_cited": [
+        "evaluation_criteria - Incident Response (IR)",
+        "dora_tprm_requirements - Article 30 - Dispositions contractuelles essentielles"
+      ],
+      "red_flags": [
+        "Délai de 48h déclenché 'après confirmation' : ambiguïté sur le point de départ, risque de dépassement du SLA réel",
+        "Absence de mention d'un plan IR formalisé et testé",
+        "Aucune équipe IR identifiée ni contact 24/7 mentionné",
+        "Pas de capacité forensics évoquée",
+        "Pas de coordination avec les autorités de surveillance mentionnée (exigence DORA Art. 30)",
+        "Réponse insuffisante pour constituer un engagement contractuel conforme"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1527,
+      "output_tokens": 548,
+      "cost_usd": 0.012801
+    },
+    {
+      "control_id": "BCM-01",
+      "domain": "Business Continuity",
+      "score": 72,
+      "justification": "La réponse confirme l'existence d'un BCP/DRP avec des métriques RTO (4h) et RPO (1h) chiffrées pour les services critiques, ce qui est positif. Les tests semestriels avec bascule réelle sur site secondaire dépassent l'exigence minimale annuelle du NIST CP-2. Cependant, plusieurs points restent insuffisants : (1) il n'est pas précisé si BCP et DRP sont distincts mais coordonnés comme requis par les critères d'évaluation ; (2) aucune mention de la stratégie de backup 3-2-1 ; (3) les tests de restauration des backups ne sont pas mentionnés (critère exigeant une fréquence mensuelle minimum) ; (4) la distance géographique du site secondaire n'est pas précisée. La réponse est concise mais manque de profondeur sur des éléments clés des critères satisfaisants.",
+      "sources_cited": [
+        "evaluation_criteria - Business Continuity (BCM)",
+        "nist_800_53_extracts - CP-2 - Contingency Plan"
+      ],
+      "red_flags": [
+        "Absence de mention d'une stratégie de backup 3-2-1",
+        "Pas de distinction explicite entre BCP et DRP",
+        "Tests de restauration des backups non mentionnés",
+        "Distance géographique du site secondaire non précisée"
+      ],
+      "human_review_needed": false,
+      "input_tokens": 1449,
+      "output_tokens": 401,
+      "cost_usd": 0.010362
+    },
+    {
+      "control_id": "BCM-02",
+      "domain": "Business Continuity",
+      "score": 62,
+      "justification": "La réponse fournisseur couvre plusieurs éléments importants : backups quotidiens chiffrés, rétention 90 jours, réplication multi-région et tests de restauration mensuels. Ces éléments répondent partiellement aux critères NIST CP-9 (fréquence, protection, tests, stockage hors site). Cependant, plusieurs lacunes significatives sont identifiées : (1) Absence de mention d'une stratégie 3-2-1 explicite (3 copies, 2 supports différents, 1 hors site), (2) Aucun RTO/RPO chiffré mentionné, ce qui est un critère clé selon les critères d'évaluation BCM et NIST CP-2, (3) Pas de référence à un BCP ou DRP formalisé, (4) Absence de mention d'une bascule réelle testée annuellement. La réplication multi-région est un point positif qui satisfait partiellement l'exigence de site de secours géographiquement distant. La réponse reste trop succincte pour une question de criticité High.",
+      "sources_cited": [
+        "nist_800_53_extracts - CP-9 - System Backup",
+        "nist_800_53_extracts - CP-2 - Contingency Plan",
+        "evaluation_criteria - Business Continuity (BCM)"
+      ],
+      "red_flags": [
+        "RTO/RPO non chiffrés : absence totale de métriques de récupération",
+        "Stratégie 3-2-1 non explicitement confirmée",
+        "Aucune mention de BCP/DRP formalisés",
+        "Bascule réelle (failover) non mentionnée"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1422,
+      "output_tokens": 474,
+      "cost_usd": 0.011376
+    },
+    {
+      "control_id": "AAC-01",
+      "domain": "Audit & Compliance",
+      "score": 72,
+      "justification": "Le fournisseur présente un portefeuille de certifications solide : ISO 27001:2022, SOC 2 Type II annuel, ISO 27017 et ISO 27018, ce qui couvre les exigences principales des critères RAG (certifications actives et récentes, audits externes annuels). Ces éléments correspondent aux signaux positifs attendus. Cependant, plusieurs points critiques manquent pour atteindre un score supérieur : aucune mention d'un SIEM déployé avec couverture complète, aucune information sur la rétention des logs (critère clé pour RGPD/PCI-DSS), et aucune précision sur un SOC interne ou externalisé 24/7. Par ailleurs, la mention 'depuis 2020' pour ISO 27001:2022 est incohérente (la version 2022 n'existait pas en 2020), ce qui soulève un doute sur la précision des informations fournies et mérite vérification. Le périmètre des certifications n'est pas précisé (entité complète ou partielle). Une revue humaine est recommandée pour valider les certificats et clarifier les lacunes identifiées.",
+      "sources_cited": [
+        "evaluation_criteria - Audit & Compliance (AAC)",
+        "dora_tprm_requirements - Article 28(4) - Evaluation prealable"
+      ],
+      "red_flags": [
+        "Incohérence temporelle : ISO 27001:2022 mentionnée 'depuis 2020' alors que cette version n'existait pas en 2020",
+        "Absence de mention d'un SIEM déployé",
+        "Absence d'information sur la rétention des logs",
+        "Absence de mention d'un SOC 24/7 (interne ou externalisé)",
+        "Périmètre des certifications non précisé"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1569,
+      "output_tokens": 510,
+      "cost_usd": 0.012357
+    },
+    {
+      "control_id": "AAC-02",
+      "domain": "Audit & Compliance",
+      "score": 72,
+      "justification": "La réponse fournisseur couvre les éléments essentiels : SIEM Splunk déployé, rétention de 13 mois conforme aux exigences PCI-DSS (minimum 1 an selon NIST AU-11), et SOC interne 24/7. Ces points correspondent aux critères satisfaisants définis dans les critères d'évaluation AAC. Cependant, plusieurs lacunes subsistent : (1) aucune mention de certifications actives (ISO 27001, SOC 2 Type II), (2) absence de précision sur les types d'événements journalisés (conformément à NIST AU-2 : authentifications, accès ressources sensibles, modifications de privilèges), (3) pas d'information sur la protection des logs contre l'altération (NIST AU-11), (4) pas de mention de la couverture RGPD pour la rétention, (5) absence d'information sur les audits externes annuels. La réponse est concise mais manque de profondeur sur des points clés pour une criticité High. Un approfondissement sur les certifications et la politique de journalisation complète est recommandé.",
+      "sources_cited": [
+        "nist_800_53_extracts - AU-11 - Audit Record Retention",
+        "nist_800_53_extracts - AU-2 - Event Logging",
+        "evaluation_criteria - Audit & Compliance (AAC)"
+      ],
+      "red_flags": [
+        "Absence de mention de certifications actives (ISO 27001, SOC 2 Type II)",
+        "Aucune précision sur les types d'événements journalisés (NIST AU-2)",
+        "Pas d'information sur la protection des logs contre l'altération",
+        "Conformité RGPD sur la rétention non abordée",
+        "Absence de mention d'audits externes annuels"
+      ],
+      "human_review_needed": false,
+      "input_tokens": 1461,
+      "output_tokens": 510,
+      "cost_usd": 0.012033
+    },
+    {
+      "control_id": "STA-01",
+      "domain": "Supply Chain",
+      "score": 42,
+      "justification": "La réponse du fournisseur est très succincte et ne couvre que deux éléments : un assessment annuel et une notification 30 jours avant tout changement. Elle ne précise pas la nature de cet assessment (critères évalués, méthode, périmètre), ni si celui-ci couvre les dimensions exigées par DORA Art. 28(4) : continuité opérationnelle, capacité à implémenter des standards de sécurité, résilience aux cyberattaques, localisation géographique des sous-traitants. Il n'est pas mentionné si des fonctions critiques sont identifiées chez les sous-traitants (Art. 28(3)), ni si des droits d'audit ou d'inspection sont prévus. La fréquence annuelle peut être insuffisante pour des sous-traitants supportant des fonctions critiques. La mention d'une 'liste publiée' est positive mais sans détail sur son contenu ou son accessibilité. La réponse reste trop vague pour être considérée comme conforme aux exigences DORA en matière de gestion de la sous-traitance.",
+      "sources_cited": [
+        "dora_tprm_requirements - Article 28(4) - Evaluation prealable",
+        "dora_tprm_requirements - Article 28(3) - Avant la conclusion d'un contrat",
+        "dora_tprm_requirements - Implications pour l'agent d'evaluation TPRM"
+      ],
+      "red_flags": [
+        "Absence de détail sur les critères et la méthode d'évaluation des sous-traitants",
+        "Aucune mention de l'évaluation de la résilience aux cyberattaques ou de la localisation géographique (Art. 28(4))",
+        "Aucune mention des droits d'audit ou d'inspection sur les sous-traitants (Art. 28(3))",
+        "Fréquence annuelle potentiellement insuffisante pour les sous-traitants critiques",
+        "Réponse non chiffrée et évasive sur le périmètre réel de l'assessment"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1547,
+      "output_tokens": 572,
+      "cost_usd": 0.013221
+    },
+    {
+      "control_id": "AIS-01",
+      "domain": "Application Security",
+      "score": 62,
+      "justification": "Le fournisseur mentionne un pentest externe annuel réalisé par un cabinet certifié OSCP/CREST, ce qui est un point positif en termes d'indépendance des testeurs, conformément à NIST 800-53 CA-8. Le programme de bug bounty actif depuis 2023 constitue un complément intéressant pour la détection continue de vulnérabilités. Cependant, la réponse manque de précisions sur plusieurs points clés : le périmètre couvert (réseau, applicatif, social engineering), la documentation des vulnérabilités et des remédiations, les délais de remédiation post-pentest, et l'absence de mention de tests applicatifs internes (SAST/DAST/SCA) conformément à NIST SA-11. La fréquence annuelle est acceptable mais pourrait être insuffisante pour des systèmes critiques sans tests complémentaires intermédiaires. Le bug bounty n'est pas détaillé (scope, récompenses, SLA de traitement). Une revue humaine est recommandée pour obtenir le rapport de pentest et les preuves de remédiation.",
+      "sources_cited": [
+        "nist_800_53_extracts - CA-8 - Penetration Testing",
+        "nist_800_53_extracts - SA-11 - Developer Testing"
+      ],
+      "red_flags": [
+        "Périmètre du pentest non précisé (réseau, applicatif, social engineering)",
+        "Absence de mention de la documentation des vulnérabilités et des plans de remédiation",
+        "Aucune information sur les délais de remédiation post-pentest",
+        "Bug bounty insuffisamment détaillé (scope, SLA de traitement des findings)",
+        "Absence de tests de sécurité applicatifs internes (SAST/DAST/SCA)"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1442,
+      "output_tokens": 505,
+      "cost_usd": 0.011901
+    },
+    {
+      "control_id": "AIS-02",
+      "domain": "Application Security",
+      "score": 62,
+      "justification": "Le fournisseur mentionne les outils clés attendus : SAST (SonarQube), DAST (OWASP ZAP), SCA (Snyk) intégrés dans le CI/CD, une revue de code obligatoire et un threat modeling pour les features critiques. Ces éléments correspondent à plusieurs critères satisfaisants définis dans les critères d'évaluation AIS. Cependant, la réponse est très succincte et manque de précisions importantes : (1) aucune mention d'un pentest externe annuel réalisé par un cabinet certifié (OSCP, CREST, PASSI), qui est un critère satisfaisant explicite et critique ; (2) les règles de revue de code ne sont pas documentées ou décrites ; (3) aucune mention de formation sécurité des développeurs. Compte tenu de la criticité 'Critical' de ce contrôle, l'absence du pentest externe est un signal d'alerte significatif qui pèse lourdement sur le score. La réponse couvre environ 3 critères sur 5, mais de manière trop lapidaire pour être pleinement traçable.",
+      "sources_cited": [
+        "evaluation_criteria - Application Security (AIS)"
+      ],
+      "red_flags": [
+        "Absence de mention d'un pentest externe annuel par un cabinet certifié (OSCP, CREST, PASSI)",
+        "Revue de code déclarée obligatoire mais sans précision sur les règles documentées",
+        "Aucune mention de formation sécurité des développeurs",
+        "Réponse trop concise pour un contrôle de criticité Critical, manque de traçabilité"
+      ],
+      "human_review_needed": true,
+      "input_tokens": 1506,
+      "output_tokens": 455,
+      "cost_usd": 0.011343
+    }
+  ]
+}
