@@ -4,6 +4,8 @@ __pycache__/
 *$py.class
 *.egg-info/
 .pytest_cache/
+*.pyc
+*.pyo
 
 # Environnement virtuel
 .venv/
@@ -15,13 +17,28 @@ env/
 .idea/
 *.swp
 
-# Secrets - JAMAIS commit ça
+# Secrets 
 .env
 *.key
 secrets.json
 
 # Données générées par ChromaDB
 .chroma_db/
+chroma_db/
+# Outputs / data sensibles
+data/evaluations/*.json
+web/uploads/
+*.log
+
+# Skill cache
+.cache/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# HuggingFace cache (peut être volumineux)
+.huggingface/
 
 # OS
 .DS_Store

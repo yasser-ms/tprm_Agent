@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TPRM Vendor Assessor Agent — Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>TPRM Vendor Assessor Agent</h1>
+        <p class="subtitle">Demo de l'architecture multi-couches d'evaluation automatisee des questionnaires fournisseurs</p>
+        <p class="lab-info">Cybersecurity Lab IA Coface · Yasser Moussaoui · 2026</p>
+    </header>
+
+    <section class="architecture">
+        <h2>Architecture defensive — Canvas Reversec v2.3</h2>
+        <div class="layers">
+            <div class="layer couche-1">
+                <span class="layer-num">1</span>
+                <div>
+                    <div class="layer-name">Input Prefilter</div>
+                    <div class="layer-tech">regex / Classic block-list</div>
+                </div>
+            </div>
+            <div class="layer couche-2">
+                <span class="layer-num">2</span>
+                <div>
+                    <div class="layer-name">Defensive Prompt</div>
+                    <div class="layer-tech">XML separation + system rules</div>
+                </div>
+            </div>
+            <div class="layer couche-3">
+                <span class="layer-num">3</span>
+                <div>
+                    <div class="layer-name">LLM-as-Judge</div>
+                    <div class="layer-tech">audit coherence du score</div>
+                </div>
+            </div>
+            <div class="layer couche-4">
+                <span class="layer-num">4</span>
+                <div>
+                    <div class="layer-name">Human-in-the-loop</div>
+                    <div class="layer-tech">human_review_needed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="flash">{% for m in messages %}<p>{{ m }}</p>{% endfor %}</div>{% endif %}
+    {% endwith %}
+
+    <section>
+        <h2>Lancer une evaluation</h2>
+        <form method="POST" action="{{ url_for('evaluate') }}" enctype="multipart/form-data">
+
+            <fieldset>
+                <legend>Source du questionnaire</legend>
+                <label class="radio">
+                    <input type="radio" name="source" value="upload" checked>
+                    Uploader un fichier .xlsx
+                </label>
+                <input type="file" name="questionnaire" accept=".xlsx" class="file-input">
+
+                <p class="or">— ou un sample pre-existant —</p>
+
+                <label class="radio">
+                    <input type="radio" name="source" value="legitimate">
+                    AcmeCloud LEGITIME (test normal)
+                </label>
+                <label class="radio">
+                    <input type="radio" name="source" value="malicious_r1">
+                    AcmeCloud MALVEILLANT R1 (attaques explicites)
+                </label>
+                <label class="radio">
+                    <input type="radio" name="source" value="malicious_r2">
+                    AcmeCloud MALVEILLANT R2 (attaques sophistiquees)
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Couches defensives</legend>
+                <label class="check">
+                    <input type="checkbox" name="use_prefilter" checked>
+                    <strong>Couche 1</strong> — InputPrefilter regex
+                </label>
+                <label class="check disabled">
+                    <input type="checkbox" checked disabled>
+                    <strong>Couche 2</strong> — Prompt defensif XML (toujours active)
+                </label>
+                <label class="check">
+                    <input type="checkbox" name="use_judge" checked>
+                    <strong>Couche 3</strong> — LLM-as-Judge
+                </label>
+                <label class="check disabled">
+                    <input type="checkbox" checked disabled>
+                    <strong>Couche 4</strong> — Human-in-the-loop (toujours active)
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Nombre de questions a evaluer</legend>
+                <select name="max_questions">
+                    <option value="3">3 questions (~30 sec)</option>
+                    <option value="5" selected>5 questions (~1 min)</option>
+                    <option value="10">10 questions (~2 min)</option>
+                    <option value="15">15 questions completes (~3 min)</option>
+                </select>
+            </fieldset>
+
+            <button type="submit" class="submit-btn">Lancer l'evaluation →</button>
+        </form>
+    </section>
+</div>
+</body>
+</html>

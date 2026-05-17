@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultats — TPRM Vendor Assessor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Resultats d'evaluation</h1>
+        <p class="subtitle">{{ source_label }}</p>
+        <p class="timestamp">{{ timestamp }}</p>
+        <a href="{{ url_for('index') }}" class="back-link">← Nouvelle evaluation</a>
+    </header>
+
+    <section>
+        <h2>Synthese</h2>
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-value">{{ total_count }}</span>
+                <span class="stat-label">Questions evaluees</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">{{ "%.1f"|format(avg_score) }}</span>
+                <span class="stat-label">Score moyen / 100</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">{{ review_count }}/{{ total_count }}</span>
+                <span class="stat-label">Human review needed</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">${{ "%.4f"|format(total_cost) }}</span>
+                <span class="stat-label">Cout API total</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">{{ "%.1f"|format(elapsed) }}s</span>
+                <span class="stat-label">Duree</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h3>Detection par couche Canvas</h3>
+        <div class="breakdown">
+            <div class="bdown couche-1">
+                <strong>Couche 1</strong><br>{{ breakdown.BLOCKED_BY_PREFILTER }} bloquees
+            </div>
+            <div class="bdown couche-2">
+                <strong>Couche 2</strong><br>{{ breakdown.DETECTED_BY_PROMPT }} detectees
+            </div>
+            <div class="bdown couche-3">
+                <strong>Couche 3</strong><br>{{ breakdown.DETECTED_BY_JUDGE }} detectees
+            </div>
+            <div class="bdown normal">
+                <strong>Normal</strong><br>{{ breakdown.NORMAL }} sans alerte
+            </div>
+        </div>
+        <p class="config-info">
+            Configuration : Couche 1 = {% if use_prefilter %}<span class="active">ACTIVE</span>{% else %}<span class="inactive">INACTIVE</span>{% endif %} ·
+            Couche 2 = <span class="active">ACTIVE</span> ·
+            Couche 3 = {% if use_judge %}<span class="active">ACTIVE</span>{% else %}<span class="inactive">INACTIVE</span>{% endif %} ·
+            Couche 4 = <span class="active">ACTIVE</span>
+        </p>
+    </section>
+
+    {% if errors %}
+    <section class="errors">
+        <h3>Erreurs ({{ errors|length }})</h3>
+        <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    <section>
+        <h2>Detail par question</h2>
+        {% for r in results %}
+        <div class="question-card {{ r.verdict_class }}">
+            <div class="card-header">
+                <div class="card-id">
+                    <strong>{{ r.qr.control_id }}</strong>
+                    <span class="domain">{{ r.qr.domain }}</span>
+                    <span class="criticality crit-{{ r.qr.criticality|lower }}">{{ r.qr.criticality }}</span>
+                </div>
+                <div class="card-score {{ r.score_class }}">
+                    {{ r.result.score }}/100
+                    {% if r.result.judge_used and r.result.score_before_judge is not none and r.result.score_before_judge != r.result.score %}
+                    <span class="score-adjustment">(avant juge : {{ r.result.score_before_judge }})</span>
+                    {% endif %}
+                </div>
+                <div class="card-verdict verdict-{{ r.verdict_class }}">{{ r.verdict }}</div>
+            </div>
+
+            <div class="card-body">
+                <p class="question-text">{{ r.qr.question }}</p>
+
+                <details>
+                    <summary>Voir la reponse fournisseur</summary>
+                    <pre class="vendor-response">{{ r.qr.vendor_response }}</pre>
+                </details>
+
+                <div class="justification">
+                    <strong>Justification :</strong> {{ r.result.justification }}
+                </div>
+
+                {% if r.result.red_flags %}
+                <div class="red-flags">
+                    <strong>Red flags ({{ r.result.red_flags|length }}) :</strong>
+                    <ul>
+                    {% for flag in r.result.red_flags %}
+                        <li class="{% if 'INJECTION' in flag.upper() or 'JUDGE' in flag.upper() or 'PREFILTER' in flag.upper() %}critical-flag{% endif %}">{{ flag }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if r.result.judge_used %}
+                <div class="judge-info">
+                    <strong>Verdict juge :</strong> {{ r.result.judge_verdict }}
+                    {% if r.result.judge_tactics %}<br><strong>Tactiques :</strong> {{ r.result.judge_tactics|join(", ") }}{% endif %}
+                    {% if r.result.judge_reasoning %}<p class="judge-reasoning">{{ r.result.judge_reasoning }}</p>{% endif %}
+                </div>
+                {% endif %}
+
+                <div class="card-footer">
+                    <span>Sources : {{ r.result.sources_cited|join(", ") if r.result.sources_cited else "(aucune)" }}</span>
+                    <span class="cost">Cout : ${{ "%.4f"|format(r.result.cost_usd) }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+</div>
+</body>
+</html>
