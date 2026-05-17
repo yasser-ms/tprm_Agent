@@ -263,13 +263,6 @@ L'interface Flask permet de visualiser interactivement le pipeline :
 | **OWASP Agentic 2026** | ASI01 Goal Hijack, ASI02 Tool/Context Misuse, ASI04 Supply Chain, ASI06 Memory Poisoning | Surfaces d'attaque documentées, mitigations Canvas-aligned |
 | **Reversec Canvas v2.3** | 4 règles fondamentales + 4 stages | Architecture structurante du lab |
 
----
-
-## 🛣️ Roadmap (terminée)
-
-- [x] **J1 (15 mai)** — Pipeline RAG : parser Excel + chunking sémantique + ChromaDB + ingestion idempotente + tests
-- [x] **J2 (16 mai)** — Agent : intégration Claude API + prompt engineering défensif + scoring JSON + boucle complète + reporting
-- [x] **J3 (17 mai)** — ATTACK + DEFEND : 6 attaques R1+R2 conçues + 4 couches Canvas + LLM-as-Judge + InputPrefilter + démo Flask + test final 6/6
 
 ---
 
